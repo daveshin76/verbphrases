@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>동사구 완전 정복 — Verb Pattern Reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@400;700&family=IBM+Plex+Mono:wght@400;600&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+<style>
+
+/* ─── RESET & BASE ─────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --c-of:    #C0392B;
+  --c-as:    #16A085;
+  --c-with:  #2471A3;
+  --c-from:  #B7770D;
+  --c-for:   #6C3483;
+  --c-to:    #C0392B;
+  --c-to:    #AD1457;
+  --ink:     #1a1a1a;
+  --ink2:    #444;
+  --ink3:    #777;
+  --rule:    #ccc;
+  --bg-pale: #f9f8f6;
+  --a4-w:    210mm;
+  --a4-h:    297mm;
+  --margin:  14mm;
+}
+
+/* ─── SCREEN WRAPPER ───────────────────────────── */
+body {
+  background: #e8e6e0;
+  font-family: 'Noto Sans KR', sans-serif;
+  color: var(--ink);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ─── A4 PAGE ──────────────────────────────────── */
+.page {
+  width: var(--a4-w);
+  min-height: var(--a4-h);
+  background: #fff;
+  margin: 10mm auto;
+  padding: var(--margin);
+  box-shadow: 0 4px 32px rgba(0,0,0,.18);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ─── PRINT ────────────────────────────────────── */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+@media print {
+  body { background: none; }
+  .page {
+    margin: 0;
+    box-shadow: none;
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-child { page-break-after: avoid; break-after: avoid; }
+  .no-print { display: none !important; }
+}
+
+/* ─── DECORATIVE CORNER MARKS ──────────────────── */
+.page::before, .page::after {
+  content: '';
+  position: absolute;
+  width: 6mm; height: 6mm;
+  border-color: #bbb;
+  border-style: solid;
+}
+.page::before { top: 6mm; left: 6mm; border-width: 0.5pt 0 0 0.5pt; }
+.page::after  { top: 6mm; right: 6mm; border-width: 0.5pt 0.5pt 0 0; }
+.page .corner-bl, .page .corner-br {
+  position: absolute;
+  width: 6mm; height: 6mm;
+  border-color: #bbb;
+  border-style: solid;
+}
+.page .corner-bl { bottom: 6mm; left: 6mm;  border-width: 0 0 0.5pt 0.5pt; }
+.page .corner-br { bottom: 6mm; right: 6mm; border-width: 0 0.5pt 0.5pt 0; }
+
+/* ─── COVER PAGE ───────────────────────────────── */
+.cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: var(--a4-h);
+  padding: var(--margin);
+  text-align: center;
+  background: #fff;
+}
+
+.cover-eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 7.5pt;
+  letter-spacing: 3px;
+  color: var(--ink3);
+  text-transform: uppercase;
+  margin-bottom: 10mm;
+}
+
+.cover-rule-top {
+  width: 60mm;
+  height: 1.5pt;
+  background: var(--ink);
+  margin: 0 auto 8mm;
+}
+
+.cover-title {
+  font-family: 'Playfair Display', 'Noto Serif KR', serif;
+  font-size: 38pt;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  color: var(--ink);
+  margin-bottom: 3mm;
+}
+
+.cover-title span {
+  display: block;
+  font-size: 16pt;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 1px;
+  color: var(--ink2);
+  margin-top: 2mm;
+}
+
+.cover-rule-bottom {
+  width: 60mm;
+  height: 1.5pt;
+  background: var(--ink);
+  margin: 8mm auto 10mm;
+}
+
+.cover-subtitle {
+  font-size: 10.5pt;
+  color: var(--ink2);
+  line-height: 1.8;
+  max-width: 120mm;
+}
+
+.cover-bands {
+  display: flex;
+  gap: 2mm;
+  margin-top: 14mm;
+}
+.cover-band {
+  width: 22mm;
+  height: 3mm;
+  border-radius: 1.5mm;
+}
+
+.cover-toc {
+  margin-top: 16mm;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 4mm 8mm;
+  width: 100%;
+  max-width: 150mm;
+  border-top: 0.5pt solid var(--rule);
+  padding-top: 8mm;
+}
+.cover-toc-item {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  font-size: 8.5pt;
+  color: var(--ink2);
+}
+.cover-toc-dot {
+  width: 4mm; height: 4mm;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.cover-toc-text strong {
+  display: block;
+  font-size: 9.5pt;
+  color: var(--ink);
+}
+
+.cover-footer {
+  position: absolute;
+  bottom: var(--margin);
+  left: var(--margin);
+  right: var(--margin);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 6.5pt;
+  color: var(--ink3);
+  border-top: 0.5pt solid var(--rule);
+  padding-top: 3mm;
+}
+
+/* ─── SECTION HEADER ───────────────────────────── */
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  gap: 5mm;
+  margin-bottom: 5mm;
+  padding-bottom: 3mm;
+  border-bottom: 1.5pt solid var(--ink);
+}
+.section-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 7pt;
+  color: var(--ink3);
+  letter-spacing: 1px;
+  padding-bottom: 1mm;
+}
+.section-prep {
+  font-family: 'Playfair Display', serif;
+  font-size: 28pt;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+}
+.section-prep-accent {
+  display: inline-block;
+  color: var(--accent);
+  font-style: italic;
+}
+.section-ko {
+  font-size: 8.5pt;
+  color: var(--ink3);
+  padding-bottom: 2mm;
+  line-height: 1.5;
+}
+.section-count {
+  margin-left: auto;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 7pt;
+  color: var(--ink3);
+  padding-bottom: 1mm;
+}
+
+/* ─── VERB GRID ────────────────────────────────── */
+.verb-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4mm;
+}
+.verb-grid.single { grid-template-columns: 1fr; }
+
+/* ─── VERB CARD ────────────────────────────────── */
+.verb-card {
+  border: 0.4pt solid #ddd;
+  border-radius: 1.5mm;
+  overflow: hidden;
+  break-inside: avoid;
+}
+
+.verb-card-head {
+  padding: 2.5mm 3.5mm 2mm;
+  background: var(--accent-pale);
+  border-bottom: 0.4pt solid #ddd;
+  display: flex;
+  align-items: baseline;
+  gap: 3mm;
+}
+.verb-pattern {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9.5pt;
+  font-weight: 600;
+  color: var(--ink);
+}
+.verb-pattern .prep-hi {
+  color: var(--accent);
+  font-weight: 600;
+}
+.verb-arrow {
+  font-size: 6.5pt;
+  color: var(--ink3);
+}
+.verb-korean {
+  font-size: 8pt;
+  color: var(--ink2);
+  font-weight: 500;
+}
+
+.verb-card-body {
+  padding: 2.5mm 3.5mm;
+}
+
+/* ─── EXAMPLE ROW ──────────────────────────────── */
+.ex {
+  display: grid;
+  grid-template-columns: 3mm 1fr;
+  gap: 0 2mm;
+  padding: 1.5mm 0;
+  border-bottom: 0.3pt solid #efefef;
+  align-items: start;
+}
+.ex:last-child { border-bottom: none; }
+
+.ex-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 5.5pt;
+  color: var(--accent);
+  opacity: 0.6;
+  padding-top: 1pt;
+  font-weight: 600;
+}
+.ex-content {}
+.ex-en {
+  font-size: 7.5pt;
+  color: var(--ink);
+  line-height: 1.55;
+  margin-bottom: 0.5mm;
+}
+.ex-en .hi {
+  color: var(--accent);
+  font-weight: 700;
+  font-style: italic;
+}
+.ex-ko {
+  font-size: 6.5pt;
+  color: var(--ink3);
+  line-height: 1.4;
+}
+
+.passive-row {
+  background: rgba(0,0,0,0.025);
+  border-radius: 0.8mm;
+  padding: 1mm 2mm;
+  margin-top: 1mm;
+}
+.passive-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 5pt;
+  color: var(--accent);
+  opacity: 0.55;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.5mm;
+}
+.passive-en {
+  font-size: 7pt;
+  color: var(--ink2);
+  line-height: 1.5;
+}
+.passive-en .hi {
+  color: var(--accent);
+  font-weight: 700;
+}
+.passive-ko {
+  font-size: 6pt;
+  color: var(--ink3);
+}
+
+/* ─── PAGE HEADER / FOOTER ─────────────────────── */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 0.5pt solid var(--rule);
+  padding-bottom: 2.5mm;
+  margin-bottom: 5mm;
+  font-size: 7pt;
+  color: var(--ink3);
+}
+.page-header .ph-title {
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.page-header .ph-prep {
+  font-size: 8pt;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.page-footer {
+  position: absolute;
+  bottom: var(--margin);
+  left: var(--margin);
+  right: var(--margin);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 0.5pt solid var(--rule);
+  padding-top: 2.5mm;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 6pt;
+  color: var(--ink3);
+}
+.page-footer .pf-dot {
+  display: inline-block;
+  width: 3mm; height: 3mm;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.5;
+  margin-right: 1.5mm;
+  vertical-align: middle;
+}
+
+/* ─── SPACER ───────────────────────────────────── */
+.spacer { height: 4mm; }
+.spacer-sm { height: 2mm; }
+
+/* ─── SECTION TAG BAND ─────────────────────────── */
+.tag-band {
+  display: flex;
+  gap: 1.5mm;
+  margin-bottom: 4mm;
+  flex-wrap: wrap;
+}
+.tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 6.5pt;
+  padding: 0.8mm 2.5mm;
+  border-radius: 20mm;
+  border: 0.5pt solid currentColor;
+  color: var(--accent);
+  background: var(--accent-pale);
+}
+
+/* ─── FULL-PAGE GRID (4-col) ───────────────────── */
+.verb-grid-4 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5mm;
+}
+
+</style>
+</head>
+<body>
+
+<!-- ════════════ PAGE 1: COVER ════════════ -->
+<div class="page" id="cover">
+  <div class="corner-bl"></div><div class="corner-br"></div>
+  <div class="cover">
+    <p class="cover-eyebrow">English Grammar Reference · 동사구 완전 정복</p>
+    <div class="cover-rule-top"></div>
+    <h1 class="cover-title">
+      Verb Patterns
+      <span>A to Z — 전치사별 총정리</span>
+    </h1>
+    <div class="cover-rule-bottom"></div>
+    <p class="cover-subtitle">
+      inform <strong>A</strong> <em>of</em> <strong>B</strong> &nbsp;·&nbsp;
+      regard <strong>A</strong> <em>as</em> <strong>B</strong> &nbsp;·&nbsp;
+      provide <strong>A</strong> <em>with</em> <strong>B</strong><br/>
+      prevent <strong>A</strong> <em>from</em> <strong>B</strong> &nbsp;·&nbsp;
+      praise <strong>A</strong> <em>for</em> <strong>B</strong> &nbsp;·&nbsp;
+      compare <strong>A</strong> <em>to</em> <strong>B</strong><br/><br/>
+      능동태 + 수동태 예문 3개씩 · 총 46개 패턴
+    </p>
+
+    <div class="cover-bands">
+      <div class="cover-band" style="background:#C0392B"></div>
+      <div class="cover-band" style="background:#16A085"></div>
+      <div class="cover-band" style="background:#2471A3"></div>
+      <div class="cover-band" style="background:#B7770D"></div>
+      <div class="cover-band" style="background:#6C3483"></div>
+      <div class="cover-band" style="background:#AD1457"></div>
+    </div>
+
+    <div class="cover-toc">
+      <div class="cover-toc-item">
+        <div class="cover-toc-dot" style="background:#C0392B"></div>
+        <div class="cover-toc-text"><strong>~of</strong>11가지 패턴</div>
+      </div>
+      <div class="cover-toc-item">
+        <div class="cover-toc-dot" style="background:#16A085"></div>
+        <div class="cover-toc-text"><strong>~as</strong>9가지 패턴</div>
+      </div>
+      <div class="cover-toc-item">
+        <div class="cover-toc-dot" style="background:#2471A3"></div>
+        <div class="cover-toc-text"><strong>~with</strong>7가지 패턴</div>
+      </div>
+      <div class="cover-toc-item">
+        <div class="cover-toc-dot" style="background:#B7770D"></div>
+        <div class="cover-toc-text"><strong>~from</strong>7가지 패턴</div>
+      </div>
+      <div class="cover-toc-item">
+        <div class="cover-toc-dot" style="background:#6C3483"></div>
+        <div class="cover-toc-text"><strong>~for</strong>8가지 패턴</div>
+      </div>
+      <div class="cover-toc-item">
+        <div class="cover-toc-dot" style="background:#AD1457"></div>
+        <div class="cover-toc-text"><strong>~to</strong>8가지 패턴</div>
+      </div>
+    </div>
+  </div>
+  <div class="cover-footer">
+    <span>VERB PATTERN REFERENCE</span>
+    <span>능동태 &amp; 수동태 포함 · 예문 3개씩</span>
+    <span>p. 1</span>
+  </div>
+</div>
+
+<!-- ════════════ HELPER MACRO ════════════ -->
+<!-- Each section page built inline for full control -->
+
+<!-- ════════════ PAGE 2: ~of (1/2) ════════════ -->
+<div class="page" style="--accent:#C0392B; --accent-pale:#fdf2f2;">
+  <div class="corner-bl"></div><div class="corner-br"></div>
+  <div class="page-header">
+    <span class="ph-title">Verb Patterns</span>
+    <span class="ph-prep">~ of &nbsp;·&nbsp; Section 1</span>
+    <span>p. 2</span>
+  </div>
+
+  <div class="section-header">
+    <div>
+      <div class="section-num">SECTION 01</div>
+      <div class="section-prep">verb A <span class="section-prep-accent" style="color:#C0392B">of</span> B</div>
+    </div>
+    <div class="section-ko">A에게 B를 [알리다 / 경고하다 / 박탈하다 …]<br/>대표 동사: inform · remind · warn · accuse · convince · assure</div>
+    <div class="section-count">11 patterns · ①–⑥</div>
+  </div>
+
+  <div class="tag-band">
+    <span class="tag">inform</span><span class="tag">remind</span><span class="tag">warn</span>
+    <span class="tag">accuse</span><span class="tag">convince</span><span class="tag">assure</span>
+    <span class="tag">rob</span><span class="tag">deprive</span><span class="tag">cure</span>
+    <span class="tag">suspect</span><span class="tag">notify</span>
+  </div>
+
+  <div class="verb-grid">
+
+    <!-- inform -->
+    <div class="verb-card">
+      <div class="verb-card-head">
+        <span class="verb-pattern">inform A <span class="prep-hi">of</span> B</span>
+        <span class="verb-arrow">→</span>
+        <span class="verb-korean">A에게 B를 알리다</span>
+      </div>
+      <div class="verb-card-body">
+        <div class="ex">
+          <span class="ex-num">①</span>
+          <div class="ex-content">
+            <div class="ex-en">The teacher informed students <span class="hi">of</span> the exam.</div>
+            <div class="ex-ko">선생님이 학생들에게 시험에 대해 알렸다.</div>
+            <div class="passive-row">
+              <div class="passive-label">PASSIVE</div>
+              <div class="passive-en">Students were informed <span class="hi">of</span> the exam.</div>
+              <div class="passive-ko">학생들은 시험에 대해 통보받았다.</div>
+            </div>
+          </div>
+        </div>
+        <div class="ex">
+          <span class="ex-num">②</span>
+          <div class="ex-content">
+            <div class="ex-en">Please inform me <span class="hi">of</span> any changes.</div>
+            <div class="ex-ko">변경 사항이 있으면 알려 주세요.</div>
+            <div class="passive-row">
+              <div class="passive-label">PASSIVE</div>
+              <div class="passive-en">I should be informed <span class="hi">of</span> any changes.</div>
+              <div class="passive-ko">나는 변경 사항을 통보받아야 한다.</div>
+            </div>
+          </div>
+        </div>
+        <div class="ex">
+          <span class="ex-num">③</span>
+          <div class="ex-content">
+            <div class="ex-en">The doctor informed her <span class="hi">of</span> the test results.</div>
+            <div class="ex-ko">의사가 그녀에게 검사 결과를 알렸다.</div>
+            <div class="passive-row">
+              <div class="passive-label">PASSIVE</div>
+              <div class="passive-en">She was informed <span class="hi">of</span> the test results.</div>
+              <div class="passive-ko">그녀는 검사 결과를 통보받았다.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- remind -->
+    <div class="verb-card">
+      <div class="verb-card-head">
+        <span class="verb-pattern">remind A <span class="prep-hi">of</span> B</span>
+        <span class="verb-arrow">→</span>
+        <span class="verb-korean">A에게 B를 상기시키다</span>
+      </div>
+      <div class="verb-card-body">
+        <div class="ex"><span class="ex-num">①</span><div class="ex-content">
+          <div class="ex-en">She reminded me <span class="hi">of</span> my promise.</div>
+          <div class="ex-ko">그녀는 나에게 약속을 상기시켰다.</div>
+          <div class="passive-row"><div class="passive-label">PASSIVE</div>
+            <div class="passive-en">I was reminded <span class="hi">of</span> my promise.</div>
+            <div class="passive-ko">나는 약속을 상기받았다.</div></div>
+        </div></div>
+        <div class="ex"><span class="ex-num">②</span><div class="ex-content">
+          <div class="ex-en">He reminded her <span class="hi">of</span> the deadline.</div>
+          <div class="ex-ko">그는 그녀에게 마감일을 상기시켰다.</div>
+          <div class="passive-row"><div class="passive-label">PASSIVE</div>
+            <div class="passive-en">She was reminded <span class="hi">of</span> the deadline.</div>
+            <div class="passive-ko">그녀는 마감일을 상기받았다.</div></div>
+        </div></div>
+        <div class="ex"><span class="ex-num">③</span><div class="ex-content">
+          <div class="ex-en">The photo reminds him <span class="hi">of</span> his childhood.</div>
+          <div class="ex-ko">그 사진은 그에게 어린 시절을 상기시킨다.</div>
+          <div class="passive-row"><div class="passive-label">PASSIVE</div>
+            <div class="passive-en">He is reminded <span class="hi">of</span> his childhood by the photo.</div>
+            <div class="passive-ko">그는 그 사진으로 어린 시절을 상기한다.</div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- warn -->
+    <div class="verb-card">
+      <div class="verb-card-head">
+        <span class="verb-pattern">warn A <span class="prep-hi">of</span> B</span>
+        <span class="verb-arrow">→</span>
+        <span class="verb-korean">A에게 B를 경고하다</span>
+      </div>
+      <div class="verb-card-body">
+        <div class="ex"><span class="ex-num">①</span><div class="ex-content">
+          <div class="ex-en">He warned us <span class="hi">of</span> the danger.</div>
+          <div class="ex-ko">그는 우리에게 위험을 경고했다.</div>
+          <div class="passive-row"><div class="passive-label">PASSIVE</div>
+            <div class="passive-en">We were warned <span class="hi">of</span> the danger.</div>
+            <div class="passive-ko">우리는 위험에 대해 경고받았다.</div></div>
+        </div></div>
+        <div class="ex"><span class="ex-num">②</span><div class="ex-content">
+          <div class="ex-en">The sign warns drivers <span class="hi">of</span> ice.</div>
+          <div class="ex-ko">표지판이 운전자들에게 빙판을 경고한다.</div>
+          <div class="passive-row"><div class="passive-label">PASSIVE</div>
+            <div class="passive-en">Drivers are warned <span class="hi">of</span> ice by the sign.</div>
+            <div class="passive-ko">운전자들은 표지판으로 빙판에 대해 경고받는다.</div></div>
+        </div></div>
+        <div class="ex"><span class="ex-num">③</span><div class="ex-content">
+          <div class="ex-en">She warned him <span class="hi">of</span> the consequences.</div>
+          <div class="ex-ko">그녀는 그에게 결과를 경고했다.</div>
+          <div class="passive-row"><div class="passive-label">PASSIVE</div>
+            <div class="passive-en">He was warned <span class="hi">of</span> the consequences.</div>
+            <div class="passive-ko">그는 결과에 대해 경고받았다.</div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- accuse -->
+    <div class="verb-card">
+      <div class="verb-card-head">
+        <span class="verb-pattern">accuse A <span class="prep-hi">of</span> B</span>
+        <span class="verb-arrow">→</span>
+        <span class="verb-korean">A를 B로 고발[비난]하다</span>
+      </div>
+      <div class="verb-card-body">
+        <div class="ex"><span class="ex-num">①</span><div class="ex-content">
+          <div class="ex-en">They accused him <span class="hi">of</span> lying.</div>
+          <div class="ex-ko">그들은 그를 거짓말로 고발했다.</div>
+          <div class="passive-row"><div class="passive-label">PASSIVE</div>
+            <div class="passive-en">He was accused <span class="hi">of</span> lying.</div>
+            <div class="passive-ko">그는 거짓말로 고발당했다.</div></div>
+        </div></div>
+        <div class="ex"><span class="ex-num">②</span><div class="ex-content">
+          <div class="ex-en">She accused her coworker <span class="hi">of</span> stealing.</div>
+          <div class="ex-ko">그녀는 동료를 절도로 고발했다.</div>
+          <div class="passive-row"><div class="passive-label">PASSIVE</div>
+            <div class="passive-en">Her coworker was accused <span class="hi">of</span> stealing.</div>
+            <div class="passive-ko">그녀의 동료는 절도로 고발당했다.</div></div>
+        </div></div>
+        <div class="ex"><span class="ex-num">③</span><div class="ex-content">
+          <div class="ex-en">The press accused the minister <span class="hi">of</span> corruption.</div>
+          <div class="ex-ko">언론은 장관을 부패로 비난했다.</div>
+          <div class="passive-row"><div class="passive-label">PASSIVE</div>
+            <div class="passive-en">The minister was accused <span class="hi">of</span> corruption.</div>
+            <div class="passive-ko">장관은 부패로 고발당했다.</div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- convince -->
+    <div class="verb-card">
+      <div class="verb-card-head">
+        <span class="verb-pattern">convince A <span class="prep-hi">of</span> B</span>
+        <span class="verb-arrow">→</span>
+        <span class="verb-korean">A에게 B를 납득시키다</span>
+      </div>
+      <div class="verb-card-body">
+        <div class="ex"><span class="ex-num">①</span><div class="ex-content">
+          <div class="ex-en">She convinced me <span class="hi">of</span> her innocence.</div>
+          <div class="ex-ko">그녀는 나에게 자신의 결백을 납득시켰다.</div>
+          <div class="passive-row"><div class="passive-label">PASSIVE</div>
+            <div class="passive-en">I was convinced <span class="hi">of</span> her innocence.</div>
+            <div class="passive-ko">나는 그녀의 결백을 납득했다.</div></div>
+        </div></div>
+        <div class="ex"><span class="ex-num">②</span><div class="ex-content">
+          <div class="ex-en">He convinced them <span class="hi">of</span> the plan's value.</div>
+          <div class="ex-ko">그는 그들에게 계획의 가치를 납득시켰다.</div>
+          <div class="passive-row"><div class="passive-label">PASSIVE</div>
+            <div class="passive-en">They were convinced <span class="hi">of</span> the plan's value.</div>
+            <div class="passive-ko">그들은 계획의 가치를 납득했다.</div></div>
+        </div></div>
+        <div class="ex"><span class="ex-num">③</span><div class="ex-content">
+          <div class="ex-en">The data convinced us <span class="hi">of</span> the risk.</div>
+          <div class="ex-ko">데이터가 우리에게 위험성을 납득시켰다.</div>
+          <div class="passive-row"><div class="passive-label">PASSIVE</div>
+            <div class="passive-en">We were convinced <span class="hi">of</span> the risk.</div>
+            <div class="passive-ko">우리는 위험성을 납득했다.</div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- assure -->
+    <div class="verb-card">
+      <div class="verb-card-head">
+        <span class="verb-pattern">assure A <span class="prep-hi">of</span> B</span>
+        <span class="verb-arrow">→</span>
+        <span class="verb-korean">A에게 B를 확신시키다</span>
+      </div>
+      <div class="verb-card-body">
+        <div class="ex"><span class="ex-num">①</span><div class="ex-content">
+          <div class="ex-en">He assured me <span class="hi">of</span> his support.</div>
+          <div class="ex-ko">그는 나에게 지지를 확신시켰다.</div>
+          <div class="passive-row"><div class="passive-label">PASSIVE</div>
+            <div class="passive-en">I was assured <span class="hi">of</span> his support.</div>
+            <div class="passive-ko">나는 그의 지지를 확신받았다.</div></div>
+        </div></div>
+        <div class="ex"><span class="ex-num">②</span><div class="ex-content">
+          <div class="ex-en">She assured her team <span class="hi">of</span> success.</div>
+          <div class="ex-ko">그녀는 팀에게 성공을 확신시켰다.</div>
+          <div class="passive-row"><div class="passive-label">PASSIVE</div>
+            <div class="passive-en">Her team was assured <span class="hi">of</span> success.</div>
+            <div class="passive-ko">팀은 성공을 확신받았다.</div></div>
+        </div></div>
+        <div class="ex"><span class="ex-num">③</span><div class="ex-content">
+          <div class="ex-en">The manager assured us <span class="hi">of</span> a raise.</div>
+          <div class="ex-ko">매니저가 우리에게 임금 인상을 확신시켰다.</div>
+          <div class="passive-row"><div class="passive-label">PASSIVE</div>
+            <div class="passive-en">We were assured <span class="hi">of</span> a raise.</div>
+            <div class="passive-ko">우리는 임금 인상을 확신받았다.</div></div>
+        </div></div>
+      </div>
+    </div>
+
+  </div><!-- /verb-grid -->
+
+  <div class="page-footer">
+    <span><span class="pf-dot"></span>verb A <strong>of</strong> B — Section 1 / 6</span>
+    <span>VERB PATTERN REFERENCE</span>
+    <span>p. 2</span>
+  </div>
+</div>
+
+<!-- ════════════ PAGE 3: ~of (2/2) ════════════ -->
+<div class="page" style="--accent:#C0392B; --accent-pale:#fdf2f2;">
+  <div class="corner-bl"></div><div class="corner-br"></div>
+  <div class="page-header">
+    <span class="ph-title">Verb Patterns</span>
+    <span class="ph-prep">~ of &nbsp;·&nbsp; Section 1 계속</span>
+    <span>p. 3</span>
+  </div>
+
+  <div class="verb-grid">
+
+    <!-- rob -->
+    <div class="verb-card">
+      <div class="verb-card-head">
+        <span class="verb-pattern">rob A <span class="prep-hi">of</span> B</span>
+        <span class="verb-arrow">→</span>
+        <span class="verb-korean">A에게서 B를 빼앗다</span>
+      </div>
+      <div class="verb-card-body">
+        <div class="ex"><span class="ex-num">①</span><div class="ex-content">
+          <div class="ex-en">The thief robbed him <span class="hi">of</span> his wallet.</div>
+          <div class="ex-ko">도둑이 그에게서 지갑을 빼앗았다.</div>
+          <div class="passive-row"><div class="passive-label">PASSIVE</div>
+            <div class="passive-en">He was robbed <span class="hi">of</span> his wallet.</div>
+            <div class="passive-ko">그는 지갑을 빼앗겼다.</div></div>
+        </div></div>
+        <div class="ex"><span class="ex-num">②</span><div class="ex-content">
+          <div class="ex-en">Illness robbed her <span class="hi">of</span> her energy.</div>
+          <div class="ex-ko">병이 그녀에게서 활력을 앗아갔다.</div>
+          <div class="passive-row"><div class="passive-label">PASSIVE</div>
+            <div class="passive-en">She was robbed <span class="hi">of</span> her energy.</div>
+            <div class="passive-ko">그녀는 활력을 빼앗겼다.</div></div>
+        </div></div>
+        <div class="ex"><span class="ex-num">③</span><div class="ex-content">
+          <div class="ex-en">The accident robbed him <span class="hi">of</span> his sight.</div>
+          <div class="ex-ko">사고가 그에게서 시력을 앗아갔다.</div>
+          <div class="passive-row"><div class="passive-label">PASSIVE</div>
+            <div class="passive-en">He was robbed <span class="hi">of</span> his sight.</div>
+            <div class="passive-ko">그는 시력을 빼앗겼다.</div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- deprive -->
+    <div class="verb-card">
+      <div class="verb-card-head">
+        <span class="verb-pattern">deprive A <span class="prep-hi">of</span> B</span>
+        <span class="verb-arrow">→</span>
+        <span class="verb-korean">A에게서 B를 박탈하다</span>
+      </div>
+      <div class="verb-card-body">
+        <div class="ex"><span class="ex-num">①</span><div class="ex-content">
+          <div class="ex-en">Stress deprived her <span class="hi">of</span> sleep.</div>
+          <div class="ex-ko">스트레스가 그녀에게서 잠을 빼앗았다.</div>
+          <div class="passive-row"><div class="passive-label">PASSIVE</div>
+            <div class="passive-en">She was deprived <span class="hi">of</span> sleep.</div>
+            <div class="passive-ko">그녀는 잠을 빼앗겼다.</div></div>
+        </div></div>
+        <div class="ex"><span class="ex-num">②</span><div class="ex-content">
+          <div class="ex-en">The flood deprived them <span class="hi">of</span> food.</div>
+          <div class="ex-ko">홍수가 그들에게서 식량을 앗아갔다.</div>
+          <div class="passive-row"><div class="passive-label">PASSIVE</div>
+            <div class="passive-en">They were deprived <span class="hi">of</span> food.</div>
+            <div class="passive-ko">그들은 식량을 빼앗겼다.</div></div>
+        </div></div>
+        <div class="ex"><span class="ex-num">③</span><div class="ex-content">
+          <div class="ex-en">Poverty deprived him <span class="hi">of</span> opportunities.</div>
+          <div class="ex-ko">가난이 그에게서 기회를 박탈했다.</div>
+          <div class="passive-row"><div class="passive-label">PASSIVE</div>
+            <div class="passive-en">He was deprived <span class="hi">of</span> opportunities.</div>
+            <div class="passive-ko">그는 기회를 박탈당했다.</div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- cure -->
+    <div class="verb-card">
+      <div class="verb-card-head">
+        <span class="verb-pattern">cure A <span class="prep-hi">of</span> B</span>
+        <span class="verb-arrow">→</span>
+        <span class="verb-korean">A의 B를 치료하다</span>
+      </div>
+      <div class="verb-card-body">
+        <div class="ex"><span class="ex-num">①</span><div class="ex-content">
+          <div class="ex-en">The doctor cured him <span class="hi">of</span> the disease.</div>
+          <div class="ex-ko">의사가 그의 병을 치료했다.</div>
+          <div class="passive-row"><div class="passive-label">PASSIVE</div>
+            <div class="passive-en">He was cured <span class="hi">of</span> the disease.</div>
+            <div class="passive-ko">그는 병이 치료되었다.</div></div>
+        </div></div>
+        <div class="ex"><span class="ex-num">②</span><div class="ex-content">
+          <div class="ex-en">The medicine cured her <span class="hi">of</span> the infection.</div>
+          <div class="ex-ko">약이 그녀의 감염을 치료했다.</div>
+          <div class="passive-row"><div class="passive-label">PASSIVE</div>
+            <div class="passive-en">She was cured <span class="hi">of</span> the infection.</div>
+            <div class="passive-ko">그녀는 감염이 치료되었다.</div></div>
+        </div></div>
+        <div class="ex"><span class="ex-num">③</span><div class="ex-content">
+          <div class="ex-en">Therapy cured him <span class="hi">of</span> his fear.</div>
+          <div class="ex-ko">치료가 그의 공포를 치유했다.</div>
+          <div class="passive-row"><div class="passive-label">PASSIVE</div>
+            <div class="passive-en">He was cured <span class="hi">of</span> his fear.</div>
+            <div class="passive-ko">그는 공포에서 벗어났다.</div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- suspect -->
+    <div class="verb-card">
+      <div class="verb-card-head">
+        <span class="verb-pattern">suspect A <span class="prep-hi">of</span> B</span>
+        <span class="verb-arrow">→</span>
+        <span class="verb-korean">A를 B로 의심하다</span>
+      </div>
+      <div class="verb-card-body">
+        <div class="ex"><span class="ex-num">①</span><div class="ex-content">
+          <div class="ex-en">Police suspect him <span class="hi">of</span> fraud.</div>
+          <div class="ex-ko">경찰은 그를 사기로 의심한다.</div>
+          <div class="passive-row"><div class="passive-label">PASSIVE</div>
+            <div class="passive-en">He is suspected <span class="hi">of</span> fraud.</div>
+            <div class="passive-ko">그는 사기로 의심받고 있다.</div></div>
+        </div></div>
+        <div class="ex"><span class="ex-num">②</span><div class="ex-content">
+          <div class="ex-en">She suspected her friend <span class="hi">of</span> lying.</div>
+          <div class="ex-ko">그녀는 친구를 거짓말로 의심했다.</div>
+          <div class="passive-row"><div class="passive-label">PASSIVE</div>
+            <div class="passive-en">Her friend was suspected <span class="hi">of</span> lying.</div>
+            <div class="passive-ko">그녀의 친구는 거짓말로 의심받았다.</div></div>
+        </div></div>
+        <div class="ex"><span class="ex-num">③</span><div class="ex-content">
+          <div class="ex-en">They suspected the employee <span class="hi">of</span> theft.</div>
+          <div class="ex-ko">그들은 직원을 절도로 의심했다.</div>
+          <div class="passive-row"><div class="passive-label">PASSIVE</div>
+            <div class="passive-en">The employee was suspected <span class="hi">of</span> theft.</div>
+            <div class="passive-ko">그 직원은 절도로 의심받았다.</div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- notify – single wide -->
+    <div class="verb-card" style="grid-column:1/-1">
+      <div class="verb-card-head">
+        <span class="verb-pattern">notify A <span class="prep-hi">of</span> B</span>
+        <span class="verb-arrow">→</span>
+        <span class="verb-korean">A에게 B를 통지하다</span>
+      </div>
+      <div class="verb-card-body" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3mm">
+        <div class="ex" style="grid-column:unset; display:block; border-bottom:none">
+          <div class="ex-num" style="display:inline">①&nbsp;</div>
+          <span class="ex-en">The school notified parents <span class="hi">of</span> the schedule.</span><br/>
+          <div class="ex-ko">학교가 학부모에게 일정을 통지했다.</div>
+          <div class="passive-row"><div class="passive-label">PASSIVE</div>
+            <div class="passive-en">Parents were notified <span class="hi">of</span> the schedule.</div>
+            <div class="passive-ko">학부모들은 일정에 대해 통지받았다.</div></div>
+        </div>
+        <div class="ex" style="grid-column:unset; display:block; border-bottom:none">
+          <div class="ex-num" style="display:inline">②&nbsp;</div>
+          <span class="ex-en">Please notify me <span class="hi">of</span> the results.</span><br/>
+          <div class="ex-ko">결과를 나에게 통지해 주세요.</div>
+          <div class="passive-row"><div class="passive-label">PASSIVE</div>
+            <div class="passive-en">I should be notified <span class="hi">of</span> the results.</div>
+            <div class="passive-ko">나는 결과를 통지받아야 한다.</div></div>
+        </div>
+        <div class="ex" style="grid-column:unset; display:block; border-bottom:none">
+          <div class="ex-num" style="display:inline">③&nbsp;</div>
+          <span class="ex-en">The bank notified him <span class="hi">of</span> suspicious activity.</span><br/>
+          <div class="ex-ko">은행이 그에게 의심스러운 활동을 통지했다.</div>
+          <div class="passive-row"><div class="passive-label">PASSIVE</div>
+            <div class="passive-en">He was notified <span class="hi">of</span> suspicious activity.</div>
+            <div class="passive-ko">그는 의심스러운 활동에 대해 통지받았다.</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <span><span class="pf-dot"></span>verb A <strong>of</strong> B — Section 1 / 6</span>
+    <span>VERB PATTERN REFERENCE</span>
+    <span>p. 3</span>
+  </div>
+</div>
+
+<!-- ════════════ PAGE 4: ~as ════════════ -->
+<div class="page" style="--accent:#16A085; --accent-pale:#eafaf6;">
+  <div class="corner-bl"></div><div class="corner-br"></div>
+  <div class="page-header">
+    <span class="ph-title">Verb Patterns</span>
+    <span class="ph-prep">~ as &nbsp;·&nbsp; Section 2</span>
+    <span>p. 4</span>
+  </div>
+  <div class="section-header">
+    <div>
+      <div class="section-num">SECTION 02</div>
+      <div class="section-prep">verb A <span class="section-prep-accent" style="color:#16A085">as</span> B</div>
+    </div>
+    <div class="section-ko">A를 B로 [여기다 / 묘사하다 / 인정하다 …]<br/>대표 동사: regard · describe · recognize · treat · refer to · see · define</div>
+    <div class="section-count">9 patterns</div>
+  </div>
+  <div class="tag-band">
+    <span class="tag">regard</span><span class="tag">describe</span><span class="tag">recognize</span>
+    <span class="tag">treat</span><span class="tag">refer to</span><span class="tag">think of</span>
+    <span class="tag">see</span><span class="tag">define</span><span class="tag">use</span>
+  </div>
+  <div class="verb-grid">
+
+    <!-- regard -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">regard A <span class="prep-hi">as</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A를 B로 여기다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">We regard her <span class="hi">as</span> a genius.</div><div class="ex-ko">우리는 그녀를 천재로 여긴다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">She is regarded <span class="hi">as</span> a genius.</div><div class="passive-ko">그녀는 천재로 여겨진다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">He regards exercise <span class="hi">as</span> a duty.</div><div class="ex-ko">그는 운동을 의무로 여긴다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Exercise is regarded <span class="hi">as</span> a duty.</div><div class="passive-ko">운동은 의무로 여겨진다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">They regard honesty <span class="hi">as</span> a virtue.</div><div class="ex-ko">그들은 정직을 미덕으로 여긴다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Honesty is regarded <span class="hi">as</span> a virtue.</div><div class="passive-ko">정직은 미덕으로 여겨진다.</div></div></div></div>
+    </div></div>
+
+    <!-- describe -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">describe A <span class="prep-hi">as</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A를 B로 묘사하다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">Critics describe the film <span class="hi">as</span> a masterpiece.</div><div class="ex-ko">비평가들은 그 영화를 걸작으로 묘사한다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">The film is described <span class="hi">as</span> a masterpiece.</div><div class="passive-ko">그 영화는 걸작으로 묘사된다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">She described him <span class="hi">as</span> kind and patient.</div><div class="ex-ko">그녀는 그를 친절하고 참을성 있다고 묘사했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">He was described <span class="hi">as</span> kind and patient.</div><div class="passive-ko">그는 친절하고 참을성 있다고 묘사되었다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">The report describes the situation <span class="hi">as</span> critical.</div><div class="ex-ko">보고서는 상황을 심각하다고 묘사한다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">The situation is described <span class="hi">as</span> critical.</div><div class="passive-ko">상황은 심각하다고 묘사된다.</div></div></div></div>
+    </div></div>
+
+    <!-- recognize -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">recognize A <span class="prep-hi">as</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A를 B로 인정하다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">Everyone recognized him <span class="hi">as</span> the winner.</div><div class="ex-ko">모두가 그를 승자로 인정했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">He was recognized <span class="hi">as</span> the winner.</div><div class="passive-ko">그는 승자로 인정받았다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">They recognized her <span class="hi">as</span> an expert.</div><div class="ex-ko">그들은 그녀를 전문가로 인정했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">She was recognized <span class="hi">as</span> an expert.</div><div class="passive-ko">그녀는 전문가로 인정받았다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">The court recognized the document <span class="hi">as</span> valid.</div><div class="ex-ko">법원은 그 문서를 유효하다고 인정했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">The document was recognized <span class="hi">as</span> valid.</div><div class="passive-ko">그 문서는 유효하다고 인정받았다.</div></div></div></div>
+    </div></div>
+
+    <!-- treat -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">treat A <span class="prep-hi">as</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A를 B로 대우[취급]하다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">Please treat this <span class="hi">as</span> a secret.</div><div class="ex-ko">이것을 비밀로 취급해 주세요.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">This should be treated <span class="hi">as</span> a secret.</div><div class="passive-ko">이것은 비밀로 취급되어야 한다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">She treats her pet <span class="hi">as</span> a family member.</div><div class="ex-ko">그녀는 반려동물을 가족으로 대한다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Her pet is treated <span class="hi">as</span> a family member.</div><div class="passive-ko">그녀의 반려동물은 가족으로 대우받는다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">Don't treat me <span class="hi">as</span> a child.</div><div class="ex-ko">나를 아이처럼 대하지 마세요.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">I don't want to be treated <span class="hi">as</span> a child.</div><div class="passive-ko">나는 아이처럼 대우받고 싶지 않다.</div></div></div></div>
+    </div></div>
+
+    <!-- refer to -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">refer to A <span class="prep-hi">as</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A를 B라고 부르다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">People refer to him <span class="hi">as</span> the boss.</div><div class="ex-ko">사람들은 그를 보스라고 부른다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">He is referred to <span class="hi">as</span> the boss.</div><div class="passive-ko">그는 보스라고 불린다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">She refers to this place <span class="hi">as</span> paradise.</div><div class="ex-ko">그녀는 이곳을 낙원이라고 부른다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">This place is referred to <span class="hi">as</span> paradise.</div><div class="passive-ko">이곳은 낙원이라고 불린다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">Scientists refer to it <span class="hi">as</span> dark matter.</div><div class="ex-ko">과학자들은 그것을 암흑물질이라고 부른다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">It is referred to <span class="hi">as</span> dark matter.</div><div class="passive-ko">그것은 암흑물질이라고 불린다.</div></div></div></div>
+    </div></div>
+
+    <!-- think of -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">think of A <span class="prep-hi">as</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A를 B로 생각하다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">I think of her <span class="hi">as</span> a sister.</div><div class="ex-ko">나는 그녀를 자매처럼 생각한다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">She is thought of <span class="hi">as</span> a sister.</div><div class="passive-ko">그녀는 자매처럼 여겨진다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">He thinks of himself <span class="hi">as</span> a leader.</div><div class="ex-ko">그는 자신을 리더로 생각한다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">He is thought of <span class="hi">as</span> a leader.</div><div class="passive-ko">그는 리더로 여겨진다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">They think of the city <span class="hi">as</span> home.</div><div class="ex-ko">그들은 그 도시를 고향으로 생각한다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">The city is thought of <span class="hi">as</span> home.</div><div class="passive-ko">그 도시는 고향으로 여겨진다.</div></div></div></div>
+    </div></div>
+
+    <!-- see -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">see A <span class="prep-hi">as</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A를 B로 보다[여기다]</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">They see failure <span class="hi">as</span> a lesson.</div><div class="ex-ko">그들은 실패를 교훈으로 본다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Failure is seen <span class="hi">as</span> a lesson.</div><div class="passive-ko">실패는 교훈으로 여겨진다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">She sees this <span class="hi">as</span> a great chance.</div><div class="ex-ko">그녀는 이것을 좋은 기회로 본다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">This is seen <span class="hi">as</span> a great chance.</div><div class="passive-ko">이것은 좋은 기회로 여겨진다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">We see him <span class="hi">as</span> a role model.</div><div class="ex-ko">우리는 그를 롤모델로 본다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">He is seen <span class="hi">as</span> a role model.</div><div class="passive-ko">그는 롤모델로 여겨진다.</div></div></div></div>
+    </div></div>
+
+    <!-- define -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">define A <span class="prep-hi">as</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A를 B로 정의하다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">We define success <span class="hi">as</span> happiness.</div><div class="ex-ko">우리는 성공을 행복으로 정의한다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Success is defined <span class="hi">as</span> happiness.</div><div class="passive-ko">성공은 행복으로 정의된다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">The law defines the act <span class="hi">as</span> a crime.</div><div class="ex-ko">법은 그 행위를 범죄로 정의한다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">The act is defined <span class="hi">as</span> a crime.</div><div class="passive-ko">그 행위는 범죄로 정의된다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">She defines love <span class="hi">as</span> a choice.</div><div class="ex-ko">그녀는 사랑을 선택으로 정의한다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Love is defined <span class="hi">as</span> a choice.</div><div class="passive-ko">사랑은 선택으로 정의된다.</div></div></div></div>
+    </div></div>
+
+    <!-- use -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">use A <span class="prep-hi">as</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A를 B로 사용하다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">She used the box <span class="hi">as</span> a table.</div><div class="ex-ko">그녀는 상자를 테이블로 사용했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">The box was used <span class="hi">as</span> a table.</div><div class="passive-ko">상자는 테이블로 사용되었다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">He uses humor <span class="hi">as</span> a defense.</div><div class="ex-ko">그는 유머를 방어 수단으로 사용한다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Humor is used <span class="hi">as</span> a defense.</div><div class="passive-ko">유머는 방어 수단으로 사용된다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">They used the garage <span class="hi">as</span> a studio.</div><div class="ex-ko">그들은 차고를 스튜디오로 사용했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">The garage was used <span class="hi">as</span> a studio.</div><div class="passive-ko">차고는 스튜디오로 사용되었다.</div></div></div></div>
+    </div></div>
+
+  </div>
+  <div class="page-footer">
+    <span><span class="pf-dot"></span>verb A <strong>as</strong> B — Section 2 / 6</span>
+    <span>VERB PATTERN REFERENCE</span>
+    <span>p. 4</span>
+  </div>
+</div>
+
+<!-- ════════════ PAGE 5: ~with & ~from ════════════ -->
+<div class="page" style="--accent:#2471A3; --accent-pale:#eaf3fb;">
+  <div class="corner-bl"></div><div class="corner-br"></div>
+  <div class="page-header">
+    <span class="ph-title">Verb Patterns</span>
+    <span class="ph-prep">~ with &nbsp;·&nbsp; Section 3</span>
+    <span>p. 5</span>
+  </div>
+  <div class="section-header">
+    <div>
+      <div class="section-num">SECTION 03</div>
+      <div class="section-prep">verb A <span class="section-prep-accent" style="color:#2471A3">with</span> B</div>
+    </div>
+    <div class="section-ko">A에게 B를 [제공하다 / 공급하다 / 기소하다 …]<br/>대표 동사: provide · supply · present · equip · charge · credit · trust</div>
+    <div class="section-count">7 patterns</div>
+  </div>
+  <div class="tag-band">
+    <span class="tag">provide</span><span class="tag">supply</span><span class="tag">present</span>
+    <span class="tag">equip</span><span class="tag">charge</span><span class="tag">credit</span><span class="tag">trust</span>
+  </div>
+  <div class="verb-grid">
+    <!-- provide -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">provide A <span class="prep-hi">with</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A에게 B를 제공하다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">The school provides students <span class="hi">with</span> books.</div><div class="ex-ko">학교는 학생들에게 책을 제공한다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Students are provided <span class="hi">with</span> books.</div><div class="passive-ko">학생들에게 책이 제공된다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">The hotel provides guests <span class="hi">with</span> Wi-Fi.</div><div class="ex-ko">호텔은 투숙객에게 와이파이를 제공한다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Guests are provided <span class="hi">with</span> Wi-Fi.</div><div class="passive-ko">투숙객에게 와이파이가 제공된다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">The company provided workers <span class="hi">with</span> uniforms.</div><div class="ex-ko">회사가 직원들에게 유니폼을 제공했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Workers were provided <span class="hi">with</span> uniforms.</div><div class="passive-ko">직원들에게 유니폼이 제공되었다.</div></div></div></div>
+    </div></div>
+    <!-- supply -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">supply A <span class="prep-hi">with</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A에게 B를 공급하다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">They supply the factory <span class="hi">with</span> materials.</div><div class="ex-ko">그들은 공장에 재료를 공급한다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">The factory is supplied <span class="hi">with</span> materials.</div><div class="passive-ko">공장에는 재료가 공급된다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">The farm supplies us <span class="hi">with</span> fresh vegetables.</div><div class="ex-ko">그 농장은 우리에게 신선한 채소를 공급한다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">We are supplied <span class="hi">with</span> fresh vegetables.</div><div class="passive-ko">우리에게 신선한 채소가 공급된다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">The warehouse supplies stores <span class="hi">with</span> goods.</div><div class="ex-ko">창고는 가게들에 상품을 공급한다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Stores are supplied <span class="hi">with</span> goods.</div><div class="passive-ko">가게들에 상품이 공급된다.</div></div></div></div>
+    </div></div>
+    <!-- present -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">present A <span class="prep-hi">with</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A에게 B를 수여하다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">They presented her <span class="hi">with</span> a trophy.</div><div class="ex-ko">그들은 그녀에게 트로피를 수여했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">She was presented <span class="hi">with</span> a trophy.</div><div class="passive-ko">그녀는 트로피를 수여받았다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">The school presented him <span class="hi">with</span> an award.</div><div class="ex-ko">학교가 그에게 상을 수여했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">He was presented <span class="hi">with</span> an award.</div><div class="passive-ko">그는 상을 수여받았다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">They presented the team <span class="hi">with</span> a certificate.</div><div class="ex-ko">그들은 팀에게 증서를 수여했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">The team was presented <span class="hi">with</span> a certificate.</div><div class="passive-ko">팀은 증서를 수여받았다.</div></div></div></div>
+    </div></div>
+    <!-- equip -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">equip A <span class="prep-hi">with</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A에게 B를 갖추어 주다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">The army equipped soldiers <span class="hi">with</span> weapons.</div><div class="ex-ko">군대는 병사들에게 무기를 지급했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Soldiers were equipped <span class="hi">with</span> weapons.</div><div class="passive-ko">병사들에게 무기가 지급되었다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">The gym equips members <span class="hi">with</span> towels.</div><div class="ex-ko">헬스장은 회원들에게 수건을 제공한다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Members are equipped <span class="hi">with</span> towels.</div><div class="passive-ko">회원들에게 수건이 제공된다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">The lab equipped researchers <span class="hi">with</span> the latest tools.</div><div class="ex-ko">연구소가 연구원들에게 최신 도구를 갖춰 주었다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Researchers were equipped <span class="hi">with</span> the latest tools.</div><div class="passive-ko">연구원들에게 최신 도구가 지급되었다.</div></div></div></div>
+    </div></div>
+    <!-- charge -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">charge A <span class="prep-hi">with</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A를 B로 기소하다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">Police charged him <span class="hi">with</span> theft.</div><div class="ex-ko">경찰은 그를 절도로 기소했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">He was charged <span class="hi">with</span> theft.</div><div class="passive-ko">그는 절도로 기소되었다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">The court charged her <span class="hi">with</span> fraud.</div><div class="ex-ko">법원은 그녀를 사기로 기소했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">She was charged <span class="hi">with</span> fraud.</div><div class="passive-ko">그녀는 사기로 기소되었다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">They charged the officer <span class="hi">with</span> misconduct.</div><div class="ex-ko">그들은 그 경관을 비위 행위로 기소했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">The officer was charged <span class="hi">with</span> misconduct.</div><div class="passive-ko">그 경관은 비위 행위로 기소되었다.</div></div></div></div>
+    </div></div>
+    <!-- credit -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">credit A <span class="prep-hi">with</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A에게 B의 공을 인정하다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">People credit Edison <span class="hi">with</span> the invention.</div><div class="ex-ko">사람들은 에디슨에게 발명의 공을 인정한다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Edison is credited <span class="hi">with</span> the invention.</div><div class="passive-ko">에디슨은 발명의 공로자로 인정받는다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">They credited her <span class="hi">with</span> the discovery.</div><div class="ex-ko">그들은 그녀에게 발견의 공을 돌렸다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">She was credited <span class="hi">with</span> the discovery.</div><div class="passive-ko">그녀는 발견의 공을 인정받았다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">Fans credit him <span class="hi">with</span> the team's success.</div><div class="ex-ko">팬들은 그에게 팀의 성공 공을 돌린다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">He is credited <span class="hi">with</span> the team's success.</div><div class="passive-ko">그는 팀의 성공 공을 인정받는다.</div></div></div></div>
+    </div></div>
+    <!-- trust -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">trust A <span class="prep-hi">with</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A에게 B를 맡기다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">I trust her <span class="hi">with</span> my secrets.</div><div class="ex-ko">나는 그녀에게 내 비밀을 맡긴다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">She is trusted <span class="hi">with</span> my secrets.</div><div class="passive-ko">그녀는 내 비밀을 맡겨진다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">They trusted him <span class="hi">with</span> the money.</div><div class="ex-ko">그들은 그에게 돈을 맡겼다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">He was trusted <span class="hi">with</span> the money.</div><div class="passive-ko">그는 돈을 맡겨졌다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">She trusts her son <span class="hi">with</span> the keys.</div><div class="ex-ko">그녀는 아들에게 열쇠를 맡긴다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Her son is trusted <span class="hi">with</span> the keys.</div><div class="passive-ko">그녀의 아들은 열쇠를 맡겨진다.</div></div></div></div>
+    </div></div>
+  </div>
+  <div class="page-footer">
+    <span><span class="pf-dot"></span>verb A <strong>with</strong> B — Section 3 / 6</span>
+    <span>VERB PATTERN REFERENCE</span>
+    <span>p. 5</span>
+  </div>
+</div>
+
+<!-- ════════════ PAGE 6: ~from ════════════ -->
+<div class="page" style="--accent:#B7770D; --accent-pale:#fef9ec;">
+  <div class="corner-bl"></div><div class="corner-br"></div>
+  <div class="page-header">
+    <span class="ph-title">Verb Patterns</span>
+    <span class="ph-prep">~ from &nbsp;·&nbsp; Section 4</span>
+    <span>p. 6</span>
+  </div>
+  <div class="section-header">
+    <div>
+      <div class="section-num">SECTION 04</div>
+      <div class="section-prep">verb A <span class="section-prep-accent" style="color:#B7770D">from</span> B</div>
+    </div>
+    <div class="section-ko">A가 B하지 못하게 [막다 / 금지하다 / 보호하다 …]<br/>대표 동사: prevent · stop · keep · prohibit · discourage · protect · ban</div>
+    <div class="section-count">7 patterns</div>
+  </div>
+  <div class="tag-band">
+    <span class="tag">prevent</span><span class="tag">stop</span><span class="tag">keep</span>
+    <span class="tag">prohibit</span><span class="tag">discourage</span><span class="tag">protect</span><span class="tag">ban</span>
+  </div>
+  <div class="verb-grid">
+    <!-- prevent -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">prevent A <span class="prep-hi">from</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A가 B하지 못하게 막다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">The rain prevented us <span class="hi">from</span> going out.</div><div class="ex-ko">비가 우리가 외출하지 못하게 막았다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">We were prevented <span class="hi">from</span> going out.</div><div class="passive-ko">우리는 외출이 막혔다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">The fence prevents animals <span class="hi">from</span> escaping.</div><div class="ex-ko">울타리가 동물들이 도망치지 못하게 막는다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Animals are prevented <span class="hi">from</span> escaping.</div><div class="passive-ko">동물들은 도망치지 못하게 막힌다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">The law prevents minors <span class="hi">from</span> drinking.</div><div class="ex-ko">법은 미성년자가 음주하지 못하게 막는다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Minors are prevented <span class="hi">from</span> drinking.</div><div class="passive-ko">미성년자는 음주가 막힌다.</div></div></div></div>
+    </div></div>
+    <!-- stop -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">stop A <span class="prep-hi">from</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A가 B하지 못하게 막다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">Nothing can stop me <span class="hi">from</span> trying.</div><div class="ex-ko">아무것도 내가 시도하는 것을 막을 수 없다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">I cannot be stopped <span class="hi">from</span> trying.</div><div class="passive-ko">나는 시도하는 것이 막힐 수 없다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">She stopped him <span class="hi">from</span> making a mistake.</div><div class="ex-ko">그녀는 그가 실수하지 못하게 막았다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">He was stopped <span class="hi">from</span> making a mistake.</div><div class="passive-ko">그는 실수하지 못하게 막혔다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">Pain stopped her <span class="hi">from</span> running.</div><div class="ex-ko">통증이 그녀가 달리지 못하게 막았다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">She was stopped <span class="hi">from</span> running.</div><div class="passive-ko">그녀는 달리지 못하게 막혔다.</div></div></div></div>
+    </div></div>
+    <!-- keep -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">keep A <span class="prep-hi">from</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A가 B하지 못하게 하다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">The noise kept her <span class="hi">from</span> sleeping.</div><div class="ex-ko">소음이 그녀가 잠들지 못하게 했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">She was kept <span class="hi">from</span> sleeping.</div><div class="passive-ko">그녀는 잠들지 못하게 되었다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">He kept his sister <span class="hi">from</span> falling.</div><div class="ex-ko">그는 여동생이 넘어지지 못하게 붙잡았다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">His sister was kept <span class="hi">from</span> falling.</div><div class="passive-ko">그의 여동생은 넘어지지 못하게 막혔다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">Fear keeps him <span class="hi">from</span> speaking up.</div><div class="ex-ko">두려움이 그가 말하지 못하게 한다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">He is kept <span class="hi">from</span> speaking up.</div><div class="passive-ko">그는 두려움으로 말하지 못하게 된다.</div></div></div></div>
+    </div></div>
+    <!-- prohibit -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">prohibit A <span class="prep-hi">from</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A가 B하는 것을 금지하다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">The law prohibits minors <span class="hi">from</span> smoking.</div><div class="ex-ko">법은 미성년자가 흡연하는 것을 금지한다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Minors are prohibited <span class="hi">from</span> smoking.</div><div class="passive-ko">미성년자는 흡연이 금지된다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">The rules prohibit players <span class="hi">from</span> arguing.</div><div class="ex-ko">규칙은 선수들이 항의하는 것을 금지한다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Players are prohibited <span class="hi">from</span> arguing.</div><div class="passive-ko">선수들은 항의가 금지된다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">The sign prohibits visitors <span class="hi">from</span> taking photos.</div><div class="ex-ko">표지판은 방문객이 사진 찍는 것을 금지한다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Visitors are prohibited <span class="hi">from</span> taking photos.</div><div class="passive-ko">방문객은 사진 촬영이 금지된다.</div></div></div></div>
+    </div></div>
+    <!-- discourage -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">discourage A <span class="prep-hi">from</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A가 B 못하도록 단념시키다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">He discouraged me <span class="hi">from</span> quitting.</div><div class="ex-ko">그는 내가 그만두지 못하도록 단념시켰다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">I was discouraged <span class="hi">from</span> quitting.</div><div class="passive-ko">나는 그만두지 못하도록 단념되었다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">The teacher discouraged students <span class="hi">from</span> cheating.</div><div class="ex-ko">선생님은 학생들이 부정행위 못하도록 단념시켰다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Students were discouraged <span class="hi">from</span> cheating.</div><div class="passive-ko">학생들은 부정행위 못하도록 단념되었다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">Her parents discouraged her <span class="hi">from</span> dropping out.</div><div class="ex-ko">부모님이 그녀가 자퇴하지 못하도록 단념시켰다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">She was discouraged <span class="hi">from</span> dropping out.</div><div class="passive-ko">그녀는 자퇴 못하도록 단념되었다.</div></div></div></div>
+    </div></div>
+    <!-- protect -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">protect A <span class="prep-hi">from</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A를 B로부터 보호하다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">Sunscreen protects skin <span class="hi">from</span> UV rays.</div><div class="ex-ko">선크림은 피부를 자외선으로부터 보호한다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Skin is protected <span class="hi">from</span> UV rays.</div><div class="passive-ko">피부는 자외선으로부터 보호된다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">The coat protected him <span class="hi">from</span> the cold.</div><div class="ex-ko">코트가 그를 추위로부터 보호했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">He was protected <span class="hi">from</span> the cold.</div><div class="passive-ko">그는 추위로부터 보호받았다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">The law protects citizens <span class="hi">from</span> abuse.</div><div class="ex-ko">법은 시민들을 학대로부터 보호한다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Citizens are protected <span class="hi">from</span> abuse.</div><div class="passive-ko">시민들은 학대로부터 보호받는다.</div></div></div></div>
+    </div></div>
+    <!-- ban -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">ban A <span class="prep-hi">from</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A가 B하는 것을 금지하다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">They banned him <span class="hi">from</span> the competition.</div><div class="ex-ko">그들은 그가 대회에 참가하는 것을 금지했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">He was banned <span class="hi">from</span> the competition.</div><div class="passive-ko">그는 대회에서 퇴장당했다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">The school banned phones <span class="hi">from</span> classrooms.</div><div class="ex-ko">학교는 교실에서 휴대폰을 금지했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Phones were banned <span class="hi">from</span> classrooms.</div><div class="passive-ko">교실에서 휴대폰이 금지되었다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">The committee banned her <span class="hi">from</span> participating.</div><div class="ex-ko">위원회는 그녀가 참가하는 것을 금지했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">She was banned <span class="hi">from</span> participating.</div><div class="passive-ko">그녀는 참가가 금지되었다.</div></div></div></div>
+    </div></div>
+  </div>
+  <div class="page-footer">
+    <span><span class="pf-dot"></span>verb A <strong>from</strong> B — Section 4 / 6</span>
+    <span>VERB PATTERN REFERENCE</span>
+    <span>p. 6</span>
+  </div>
+</div>
+
+<!-- ════════════ PAGE 7: ~for ════════════ -->
+<div class="page" style="--accent:#6C3483; --accent-pale:#f5eef8;">
+  <div class="corner-bl"></div><div class="corner-br"></div>
+  <div class="page-header"><span class="ph-title">Verb Patterns</span><span class="ph-prep">~ for &nbsp;·&nbsp; Section 5</span><span>p. 7</span></div>
+  <div class="section-header">
+    <div><div class="section-num">SECTION 05</div><div class="section-prep">verb A <span class="section-prep-accent" style="color:#6C3483">for</span> B</div></div>
+    <div class="section-ko">A를 B에 대해 [감사하다 / 비난하다 / 칭찬하다 / 용서하다 …]<br/>대표 동사: thank · blame · praise · punish · reward · criticize · forgive · respect</div>
+    <div class="section-count">8 patterns</div>
+  </div>
+  <div class="tag-band"><span class="tag">thank</span><span class="tag">blame</span><span class="tag">praise</span><span class="tag">punish</span><span class="tag">reward</span><span class="tag">criticize</span><span class="tag">forgive</span><span class="tag">respect</span></div>
+  <div class="verb-grid">
+    <!-- thank -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">thank A <span class="prep-hi">for</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A에게 B에 대해 감사하다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">She thanked him <span class="hi">for</span> his help.</div><div class="ex-ko">그녀는 그에게 도움에 감사했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">He was thanked <span class="hi">for</span> his help.</div><div class="passive-ko">그는 도움에 대해 감사를 받았다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">I thanked her <span class="hi">for</span> the gift.</div><div class="ex-ko">나는 그녀에게 선물에 감사했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">She was thanked <span class="hi">for</span> the gift.</div><div class="passive-ko">그녀는 선물에 대해 감사를 받았다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">They thanked the team <span class="hi">for</span> the effort.</div><div class="ex-ko">그들은 팀에게 노력에 대해 감사했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">The team was thanked <span class="hi">for</span> the effort.</div><div class="passive-ko">팀은 노력에 대해 감사를 받았다.</div></div></div></div>
+    </div></div>
+    <!-- blame -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">blame A <span class="prep-hi">for</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A를 B에 대해 비난하다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">Don't blame me <span class="hi">for</span> the mistake.</div><div class="ex-ko">그 실수로 나를 비난하지 마세요.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">I was blamed <span class="hi">for</span> the mistake.</div><div class="passive-ko">나는 그 실수로 비난받았다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">They blamed the driver <span class="hi">for</span> the accident.</div><div class="ex-ko">그들은 운전자를 사고에 대해 비난했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">The driver was blamed <span class="hi">for</span> the accident.</div><div class="passive-ko">운전자는 사고로 비난받았다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">She blamed him <span class="hi">for</span> the delay.</div><div class="ex-ko">그녀는 그를 지연에 대해 비난했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">He was blamed <span class="hi">for</span> the delay.</div><div class="passive-ko">그는 지연으로 비난받았다.</div></div></div></div>
+    </div></div>
+    <!-- praise -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">praise A <span class="prep-hi">for</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A를 B에 대해 칭찬하다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">The teacher praised her <span class="hi">for</span> her effort.</div><div class="ex-ko">선생님은 그녀의 노력에 대해 칭찬했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">She was praised <span class="hi">for</span> her effort.</div><div class="passive-ko">그녀는 노력으로 칭찬받았다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">Critics praised the director <span class="hi">for</span> the film.</div><div class="ex-ko">비평가들은 감독을 그 영화에 대해 칭찬했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">The director was praised <span class="hi">for</span> the film.</div><div class="passive-ko">감독은 그 영화로 칭찬받았다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">Everyone praised him <span class="hi">for</span> his honesty.</div><div class="ex-ko">모두가 그의 정직함에 대해 칭찬했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">He was praised <span class="hi">for</span> his honesty.</div><div class="passive-ko">그는 정직함으로 칭찬받았다.</div></div></div></div>
+    </div></div>
+    <!-- punish -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">punish A <span class="prep-hi">for</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A를 B에 대해 벌하다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">They punished him <span class="hi">for</span> cheating.</div><div class="ex-ko">그들은 그를 부정행위로 벌했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">He was punished <span class="hi">for</span> cheating.</div><div class="passive-ko">그는 부정행위로 처벌받았다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">She punished her son <span class="hi">for</span> lying.</div><div class="ex-ko">그녀는 아들을 거짓말로 벌했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Her son was punished <span class="hi">for</span> lying.</div><div class="passive-ko">그녀의 아들은 거짓말로 처벌받았다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">The school punished the student <span class="hi">for</span> fighting.</div><div class="ex-ko">학교는 학생을 싸움으로 처벌했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">The student was punished <span class="hi">for</span> fighting.</div><div class="passive-ko">학생은 싸움으로 처벌받았다.</div></div></div></div>
+    </div></div>
+    <!-- reward -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">reward A <span class="prep-hi">for</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A를 B에 대해 보상하다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">They rewarded her <span class="hi">for</span> her bravery.</div><div class="ex-ko">그들은 그녀에게 용감함에 대해 보상했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">She was rewarded <span class="hi">for</span> her bravery.</div><div class="passive-ko">그녀는 용감함으로 보상받았다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">The company rewarded him <span class="hi">for</span> his performance.</div><div class="ex-ko">회사가 그를 실적에 대해 보상했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">He was rewarded <span class="hi">for</span> his performance.</div><div class="passive-ko">그는 실적으로 보상받았다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">She rewarded the child <span class="hi">for</span> good behavior.</div><div class="ex-ko">그녀는 아이를 좋은 행동에 대해 보상했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">The child was rewarded <span class="hi">for</span> good behavior.</div><div class="passive-ko">아이는 좋은 행동으로 보상받았다.</div></div></div></div>
+    </div></div>
+    <!-- criticize -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">criticize A <span class="prep-hi">for</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A를 B에 대해 비판하다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">People criticized him <span class="hi">for</span> his decision.</div><div class="ex-ko">사람들은 그의 결정에 대해 그를 비판했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">He was criticized <span class="hi">for</span> his decision.</div><div class="passive-ko">그는 그의 결정으로 비판받았다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">The press criticized the CEO <span class="hi">for</span> the failure.</div><div class="ex-ko">언론은 CEO를 실패에 대해 비판했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">The CEO was criticized <span class="hi">for</span> the failure.</div><div class="passive-ko">CEO는 실패로 비판받았다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">Fans criticized the team <span class="hi">for</span> losing.</div><div class="ex-ko">팬들은 팀을 패배에 대해 비판했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">The team was criticized <span class="hi">for</span> losing.</div><div class="passive-ko">팀은 패배로 비판받았다.</div></div></div></div>
+    </div></div>
+    <!-- forgive -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">forgive A <span class="prep-hi">for</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A의 B를 용서하다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">She forgave him <span class="hi">for</span> his lies.</div><div class="ex-ko">그녀는 그의 거짓말을 용서했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">He was forgiven <span class="hi">for</span> his lies.</div><div class="passive-ko">그는 거짓말로 용서받았다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">I forgave her <span class="hi">for</span> the mistake.</div><div class="ex-ko">나는 그녀의 실수를 용서했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">She was forgiven <span class="hi">for</span> the mistake.</div><div class="passive-ko">그녀는 실수를 용서받았다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">He forgave his friend <span class="hi">for</span> betraying him.</div><div class="ex-ko">그는 자신을 배신한 친구를 용서했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">His friend was forgiven <span class="hi">for</span> betraying him.</div><div class="passive-ko">그의 친구는 배신으로 용서받았다.</div></div></div></div>
+    </div></div>
+    <!-- respect -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">respect A <span class="prep-hi">for</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A를 B에 대해 존경하다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">We respect her <span class="hi">for</span> her courage.</div><div class="ex-ko">우리는 그녀의 용기에 대해 존경한다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">She is respected <span class="hi">for</span> her courage.</div><div class="passive-ko">그녀는 용기로 존경받는다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">Students respect him <span class="hi">for</span> his knowledge.</div><div class="ex-ko">학생들은 그의 지식에 대해 존경한다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">He is respected <span class="hi">for</span> his knowledge.</div><div class="passive-ko">그는 지식으로 존경받는다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">People respect her <span class="hi">for</span> her dedication.</div><div class="ex-ko">사람들은 그녀의 헌신에 대해 존경한다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">She is respected <span class="hi">for</span> her dedication.</div><div class="passive-ko">그녀는 헌신으로 존경받는다.</div></div></div></div>
+    </div></div>
+  </div>
+  <div class="page-footer">
+    <span><span class="pf-dot"></span>verb A <strong>for</strong> B — Section 5 / 6</span>
+    <span>VERB PATTERN REFERENCE</span>
+    <span>p. 7</span>
+  </div>
+</div>
+
+<!-- ════════════ PAGE 8: ~to ════════════ -->
+<div class="page" style="--accent:#AD1457; --accent-pale:#fce4ec;">
+  <div class="corner-bl"></div><div class="corner-br"></div>
+  <div class="page-header"><span class="ph-title">Verb Patterns</span><span class="ph-prep">~ to &nbsp;·&nbsp; Section 6</span><span>p. 8</span></div>
+  <div class="section-header">
+    <div><div class="section-num">SECTION 06</div><div class="section-prep">verb A <span class="section-prep-accent" style="color:#AD1457">to</span> B</div></div>
+    <div class="section-ko">A를 B에 [돌리다 / 비교하다 / 노출시키다 / 헌신하다 …]<br/>대표 동사: attribute · owe · introduce · expose · compare · devote · apply · prefer</div>
+    <div class="section-count">8 patterns</div>
+  </div>
+  <div class="tag-band"><span class="tag">attribute</span><span class="tag">owe</span><span class="tag">introduce</span><span class="tag">expose</span><span class="tag">compare</span><span class="tag">devote</span><span class="tag">apply</span><span class="tag">prefer</span></div>
+  <div class="verb-grid">
+    <!-- attribute -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">attribute A <span class="prep-hi">to</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A를 B의 탓[덕]으로 돌리다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">She attributed her success <span class="hi">to</span> hard work.</div><div class="ex-ko">그녀는 성공을 노력의 덕으로 돌렸다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Her success was attributed <span class="hi">to</span> hard work.</div><div class="passive-ko">그녀의 성공은 노력 덕분으로 여겨졌다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">He attributed the error <span class="hi">to</span> carelessness.</div><div class="ex-ko">그는 오류를 부주의 탓으로 돌렸다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">The error was attributed <span class="hi">to</span> carelessness.</div><div class="passive-ko">오류는 부주의 탓으로 돌려졌다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">Scientists attribute the change <span class="hi">to</span> climate.</div><div class="ex-ko">과학자들은 그 변화를 기후 탓으로 돌린다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">The change is attributed <span class="hi">to</span> climate.</div><div class="passive-ko">그 변화는 기후 탓으로 여겨진다.</div></div></div></div>
+    </div></div>
+    <!-- owe -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">owe A <span class="prep-hi">to</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A를 B에게 빚지다[덕분이다]</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">I owe my success <span class="hi">to</span> my parents.</div><div class="ex-ko">나는 내 성공을 부모님 덕분으로 여긴다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">My success is owed <span class="hi">to</span> my parents.</div><div class="passive-ko">내 성공은 부모님 덕분이다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">She owes her talent <span class="hi">to</span> years of practice.</div><div class="ex-ko">그녀는 재능을 수년간의 연습 덕분으로 여긴다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Her talent is owed <span class="hi">to</span> years of practice.</div><div class="passive-ko">그녀의 재능은 수년간의 연습 덕분이다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">He owes his life <span class="hi">to</span> the surgeon.</div><div class="ex-ko">그는 자신의 생명을 외과의사 덕분으로 여긴다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">His life is owed <span class="hi">to</span> the surgeon.</div><div class="passive-ko">그의 생명은 외과의사 덕분이다.</div></div></div></div>
+    </div></div>
+    <!-- introduce -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">introduce A <span class="prep-hi">to</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A를 B에게 소개하다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">He introduced me <span class="hi">to</span> his friends.</div><div class="ex-ko">그는 나를 그의 친구들에게 소개했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">I was introduced <span class="hi">to</span> his friends.</div><div class="passive-ko">나는 그의 친구들에게 소개되었다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">She introduced her colleague <span class="hi">to</span> the team.</div><div class="ex-ko">그녀는 동료를 팀에게 소개했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Her colleague was introduced <span class="hi">to</span> the team.</div><div class="passive-ko">그녀의 동료는 팀에게 소개되었다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">The teacher introduced students <span class="hi">to</span> grammar.</div><div class="ex-ko">선생님이 학생들에게 문법을 소개했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Students were introduced <span class="hi">to</span> grammar.</div><div class="passive-ko">학생들은 문법에 소개되었다.</div></div></div></div>
+    </div></div>
+    <!-- expose -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">expose A <span class="prep-hi">to</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A를 B에 노출시키다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">Travel exposes us <span class="hi">to</span> new cultures.</div><div class="ex-ko">여행은 우리를 새로운 문화에 노출시킨다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">We are exposed <span class="hi">to</span> new cultures.</div><div class="passive-ko">우리는 새로운 문화에 노출된다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">The job exposed him <span class="hi">to</span> great risk.</div><div class="ex-ko">그 직업은 그를 큰 위험에 노출시켰다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">He was exposed <span class="hi">to</span> great risk.</div><div class="passive-ko">그는 큰 위험에 노출되었다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">The film exposes viewers <span class="hi">to</span> history.</div><div class="ex-ko">그 영화는 관객을 역사에 노출시킨다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Viewers are exposed <span class="hi">to</span> history.</div><div class="passive-ko">관객들은 역사에 노출된다.</div></div></div></div>
+    </div></div>
+    <!-- compare -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">compare A <span class="prep-hi">to</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A를 B에 비유[비교]하다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">She compared life <span class="hi">to</span> a journey.</div><div class="ex-ko">그녀는 인생을 여행에 비유했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Life is compared <span class="hi">to</span> a journey.</div><div class="passive-ko">인생은 여행에 비유된다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">He compared her voice <span class="hi">to</span> music.</div><div class="ex-ko">그는 그녀의 목소리를 음악에 비유했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Her voice was compared <span class="hi">to</span> music.</div><div class="passive-ko">그녀의 목소리는 음악에 비유되었다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">People compare the city <span class="hi">to</span> Paris.</div><div class="ex-ko">사람들은 그 도시를 파리에 비교한다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">The city is compared <span class="hi">to</span> Paris.</div><div class="passive-ko">그 도시는 파리에 비교된다.</div></div></div></div>
+    </div></div>
+    <!-- devote -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">devote A <span class="prep-hi">to</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A를 B에 바치다[헌신하다]</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">He devoted his life <span class="hi">to</span> science.</div><div class="ex-ko">그는 과학에 일생을 바쳤다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">His life was devoted <span class="hi">to</span> science.</div><div class="passive-ko">그의 일생은 과학에 바쳐졌다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">She devoted her time <span class="hi">to</span> charity.</div><div class="ex-ko">그녀는 자선에 시간을 바쳤다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Her time was devoted <span class="hi">to</span> charity.</div><div class="passive-ko">그녀의 시간은 자선에 바쳐졌다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">They devoted resources <span class="hi">to</span> research.</div><div class="ex-ko">그들은 연구에 자원을 쏟았다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Resources were devoted <span class="hi">to</span> research.</div><div class="passive-ko">자원이 연구에 바쳐졌다.</div></div></div></div>
+    </div></div>
+    <!-- apply -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">apply A <span class="prep-hi">to</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">A를 B에 적용하다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">Apply this rule <span class="hi">to</span> all cases.</div><div class="ex-ko">이 규칙을 모든 경우에 적용하세요.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">This rule should be applied <span class="hi">to</span> all cases.</div><div class="passive-ko">이 규칙은 모든 경우에 적용되어야 한다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">She applied her skills <span class="hi">to</span> the project.</div><div class="ex-ko">그녀는 자신의 기술을 프로젝트에 적용했다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Her skills were applied <span class="hi">to</span> the project.</div><div class="passive-ko">그녀의 기술은 프로젝트에 적용되었다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">He applies pressure <span class="hi">to</span> the wound.</div><div class="ex-ko">그는 상처에 압력을 가한다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Pressure is applied <span class="hi">to</span> the wound.</div><div class="passive-ko">상처에 압력이 가해진다.</div></div></div></div>
+    </div></div>
+    <!-- prefer -->
+    <div class="verb-card"><div class="verb-card-head"><span class="verb-pattern">prefer A <span class="prep-hi">to</span> B</span><span class="verb-arrow">→</span><span class="verb-korean">B보다 A를 더 좋아하다</span></div><div class="verb-card-body">
+      <div class="ex"><span class="ex-num">①</span><div class="ex-content"><div class="ex-en">I prefer coffee <span class="hi">to</span> tea.</div><div class="ex-ko">나는 차보다 커피를 더 좋아한다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Coffee is preferred <span class="hi">to</span> tea.</div><div class="passive-ko">커피는 차보다 더 선호된다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">②</span><div class="ex-content"><div class="ex-en">She prefers action <span class="hi">to</span> words.</div><div class="ex-ko">그녀는 말보다 행동을 더 좋아한다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Action is preferred <span class="hi">to</span> words.</div><div class="passive-ko">말보다 행동이 더 선호된다.</div></div></div></div>
+      <div class="ex"><span class="ex-num">③</span><div class="ex-content"><div class="ex-en">He prefers summer <span class="hi">to</span> winter.</div><div class="ex-ko">그는 겨울보다 여름을 더 좋아한다.</div><div class="passive-row"><div class="passive-label">PASSIVE</div><div class="passive-en">Summer is preferred <span class="hi">to</span> winter.</div><div class="passive-ko">여름은 겨울보다 더 선호된다.</div></div></div></div>
+    </div></div>
+  </div>
+  <div class="page-footer">
+    <span><span class="pf-dot"></span>verb A <strong>to</strong> B — Section 6 / 6</span>
+    <span>VERB PATTERN REFERENCE</span>
+    <span>p. 8</span>
+  </div>
+</div>
+
+<!-- ════════════ PAGE 9: QUICK REFERENCE ════════════ -->
+<div class="page" style="--accent:#333;">
+  <div class="corner-bl"></div><div class="corner-br"></div>
+  <div class="page-header"><span class="ph-title">Verb Patterns</span><span class="ph-prep">Quick Reference · 빠른 참조표</span><span>p. 9</span></div>
+
+  <h2 style="font-family:'Playfair Display',serif;font-size:18pt;margin-bottom:5mm;color:#1a1a1a;">Quick Reference — 전치사별 동사 총목록</h2>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm;">
+
+    <!-- OF -->
+    <div style="border:0.4pt solid #ddd;border-radius:1.5mm;overflow:hidden;">
+      <div style="background:#C0392B;color:white;padding:2.5mm 3.5mm;font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:600;letter-spacing:1px;">~ of B</div>
+      <div style="padding:3mm 3.5mm;">
+        <table style="width:100%;border-collapse:collapse;font-size:7.5pt;">
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">inform</td><td style="color:#555;padding:1.2mm 0;">알리다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">remind</td><td style="color:#555;padding:1.2mm 0;">상기시키다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">warn</td><td style="color:#555;padding:1.2mm 0;">경고하다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">accuse</td><td style="color:#555;padding:1.2mm 0;">고발하다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">convince</td><td style="color:#555;padding:1.2mm 0;">납득시키다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">assure</td><td style="color:#555;padding:1.2mm 0;">확신시키다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">rob</td><td style="color:#555;padding:1.2mm 0;">빼앗다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">deprive</td><td style="color:#555;padding:1.2mm 0;">박탈하다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">cure</td><td style="color:#555;padding:1.2mm 0;">치료하다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">suspect</td><td style="color:#555;padding:1.2mm 0;">의심하다</td></tr>
+          <tr><td style="padding:1.2mm 0;font-weight:600;">notify</td><td style="color:#555;padding:1.2mm 0;">통지하다</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- AS -->
+    <div style="border:0.4pt solid #ddd;border-radius:1.5mm;overflow:hidden;">
+      <div style="background:#16A085;color:white;padding:2.5mm 3.5mm;font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:600;letter-spacing:1px;">~ as B</div>
+      <div style="padding:3mm 3.5mm;">
+        <table style="width:100%;border-collapse:collapse;font-size:7.5pt;">
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">regard</td><td style="color:#555;padding:1.2mm 0;">여기다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">describe</td><td style="color:#555;padding:1.2mm 0;">묘사하다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">recognize</td><td style="color:#555;padding:1.2mm 0;">인정하다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">treat</td><td style="color:#555;padding:1.2mm 0;">대우하다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">refer to</td><td style="color:#555;padding:1.2mm 0;">부르다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">think of</td><td style="color:#555;padding:1.2mm 0;">생각하다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">see</td><td style="color:#555;padding:1.2mm 0;">여기다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">define</td><td style="color:#555;padding:1.2mm 0;">정의하다</td></tr>
+          <tr><td style="padding:1.2mm 0;font-weight:600;">use</td><td style="color:#555;padding:1.2mm 0;">사용하다</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- WITH -->
+    <div style="border:0.4pt solid #ddd;border-radius:1.5mm;overflow:hidden;">
+      <div style="background:#2471A3;color:white;padding:2.5mm 3.5mm;font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:600;letter-spacing:1px;">~ with B</div>
+      <div style="padding:3mm 3.5mm;">
+        <table style="width:100%;border-collapse:collapse;font-size:7.5pt;">
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">provide</td><td style="color:#555;padding:1.2mm 0;">제공하다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">supply</td><td style="color:#555;padding:1.2mm 0;">공급하다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">present</td><td style="color:#555;padding:1.2mm 0;">수여하다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">equip</td><td style="color:#555;padding:1.2mm 0;">갖추다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">charge</td><td style="color:#555;padding:1.2mm 0;">기소하다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">credit</td><td style="color:#555;padding:1.2mm 0;">공을 인정하다</td></tr>
+          <tr><td style="padding:1.2mm 0;font-weight:600;">trust</td><td style="color:#555;padding:1.2mm 0;">맡기다</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- FROM -->
+    <div style="border:0.4pt solid #ddd;border-radius:1.5mm;overflow:hidden;">
+      <div style="background:#B7770D;color:white;padding:2.5mm 3.5mm;font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:600;letter-spacing:1px;">~ from B</div>
+      <div style="padding:3mm 3.5mm;">
+        <table style="width:100%;border-collapse:collapse;font-size:7.5pt;">
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">prevent</td><td style="color:#555;padding:1.2mm 0;">막다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">stop</td><td style="color:#555;padding:1.2mm 0;">막다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">keep</td><td style="color:#555;padding:1.2mm 0;">못하게 하다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">prohibit</td><td style="color:#555;padding:1.2mm 0;">금지하다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">discourage</td><td style="color:#555;padding:1.2mm 0;">단념시키다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">protect</td><td style="color:#555;padding:1.2mm 0;">보호하다</td></tr>
+          <tr><td style="padding:1.2mm 0;font-weight:600;">ban</td><td style="color:#555;padding:1.2mm 0;">금지하다</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- FOR -->
+    <div style="border:0.4pt solid #ddd;border-radius:1.5mm;overflow:hidden;">
+      <div style="background:#6C3483;color:white;padding:2.5mm 3.5mm;font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:600;letter-spacing:1px;">~ for B</div>
+      <div style="padding:3mm 3.5mm;">
+        <table style="width:100%;border-collapse:collapse;font-size:7.5pt;">
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">thank</td><td style="color:#555;padding:1.2mm 0;">감사하다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">blame</td><td style="color:#555;padding:1.2mm 0;">비난하다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">praise</td><td style="color:#555;padding:1.2mm 0;">칭찬하다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">punish</td><td style="color:#555;padding:1.2mm 0;">벌하다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">reward</td><td style="color:#555;padding:1.2mm 0;">보상하다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">criticize</td><td style="color:#555;padding:1.2mm 0;">비판하다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">forgive</td><td style="color:#555;padding:1.2mm 0;">용서하다</td></tr>
+          <tr><td style="padding:1.2mm 0;font-weight:600;">respect</td><td style="color:#555;padding:1.2mm 0;">존경하다</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- TO -->
+    <div style="border:0.4pt solid #ddd;border-radius:1.5mm;overflow:hidden;">
+      <div style="background:#AD1457;color:white;padding:2.5mm 3.5mm;font-family:'IBM Plex Mono',monospace;font-size:9pt;font-weight:600;letter-spacing:1px;">~ to B</div>
+      <div style="padding:3mm 3.5mm;">
+        <table style="width:100%;border-collapse:collapse;font-size:7.5pt;">
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">attribute</td><td style="color:#555;padding:1.2mm 0;">탓[덕]으로 돌리다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">owe</td><td style="color:#555;padding:1.2mm 0;">빚지다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">introduce</td><td style="color:#555;padding:1.2mm 0;">소개하다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">expose</td><td style="color:#555;padding:1.2mm 0;">노출시키다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">compare</td><td style="color:#555;padding:1.2mm 0;">비유하다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">devote</td><td style="color:#555;padding:1.2mm 0;">바치다</td></tr>
+          <tr style="border-bottom:0.3pt solid #eee;"><td style="padding:1.2mm 0;font-weight:600;">apply</td><td style="color:#555;padding:1.2mm 0;">적용하다</td></tr>
+          <tr><td style="padding:1.2mm 0;font-weight:600;">prefer</td><td style="color:#555;padding:1.2mm 0;">더 좋아하다</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Note box -->
+  <div style="margin-top:5mm;border:0.4pt solid #ccc;border-radius:1.5mm;padding:3.5mm 4mm;background:#f9f8f6;">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:6.5pt;color:#888;margin-bottom:1.5mm;letter-spacing:1px;">KEY RULE · 핵심 규칙</div>
+    <div style="font-size:7.5pt;color:#333;line-height:1.8;">
+      수동태 변환 시 전치사는 <strong>그대로</strong> 유지됩니다.<br/>
+      <em>inform A <strong>of</strong> B</em> → A was informed <strong>of</strong> B &nbsp;·&nbsp;
+      <em>regard A <strong>as</strong> B</em> → A is regarded <strong>as</strong> B &nbsp;·&nbsp;
+      <em>prevent A <strong>from</strong> B</em> → A was prevented <strong>from</strong> B
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span><span class="pf-dot" style="background:#333;"></span>Quick Reference — 총 46개 패턴</span>
+    <span>VERB PATTERN REFERENCE</span>
+    <span>p. 9</span>
+  </div>
+</div>
+
+<!-- Print button (screen only) -->
+<div class="no-print" style="text-align:center;padding:8mm 0 12mm;font-family:'Noto Sans KR',sans-serif;">
+  <button onclick="window.print()" style="padding:10px 32px;font-size:14px;border:none;background:#1a1a1a;color:white;border-radius:6px;cursor:pointer;letter-spacing:1px;">🖨️ 인쇄 / PDF 저장</button>
+  <p style="margin-top:6px;font-size:11px;color:#888;">브라우저 인쇄 → 「PDF로 저장」 선택 시 A4 PDF 생성</p>
+</div>
+
+</body>
+</html>
